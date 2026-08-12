@@ -1,7 +1,29 @@
-
-import { ChevronDown, Mail, Phone, MapPin, FileText } from "lucide-react";
+import { useState, useEffect } from "react";
+import { ChevronDown, Mail, MapPin, FileText, Github, Linkedin, Sparkles, Rocket } from "lucide-react";
 
 const Hero = () => {
+  const roles = [
+    "Data Science & Engineering Student",
+    "Space Tech & Satellite Navigation Enthusiast",
+    "Machine Learning & AI Developer",
+    "Backend Systems & API Engineer",
+  ];
+
+  const [currentRoleIndex, setCurrentRoleIndex] = useState(0);
+  const [fade, setFade] = useState(true);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setFade(false);
+      setTimeout(() => {
+        setCurrentRoleIndex((prev) => (prev + 1) % roles.length);
+        setFade(true);
+      }, 300);
+    }, 3200);
+
+    return () => clearInterval(interval);
+  }, []);
+
   const scrollToAbout = () => {
     const aboutSection = document.getElementById("about");
     if (aboutSection) {
@@ -10,86 +32,119 @@ const Hero = () => {
   };
 
   return (
-    <section className="min-h-screen flex items-center justify-center pt-20 px-6 dark:bg-gray-900">
-      <div className="container mx-auto max-w-6xl">
-        <div className="grid md:grid-cols-2 gap-12 items-center">
+    <section className="min-h-screen flex items-center justify-center pt-24 pb-16 px-6 relative overflow-hidden bg-slate-950 text-slate-100">
+      {/* Background Decorative Gradients */}
+      <div className="absolute top-1/4 left-10 w-96 h-96 bg-blue-600/15 rounded-full blur-3xl pointer-events-none animate-pulse"></div>
+      <div className="absolute bottom-1/4 right-10 w-96 h-96 bg-purple-600/15 rounded-full blur-3xl pointer-events-none animate-pulse"></div>
+      
+      <div className="container mx-auto max-w-6xl relative z-10">
+        <div className="grid md:grid-cols-12 gap-12 items-center">
           {/* Left Side - Content */}
-          <div className="text-center md:text-left animate-fade-in">
-            <h1 className="text-5xl md:text-6xl font-bold text-gray-800 dark:text-gray-100 mb-6">
+          <div className="md:col-span-7 text-center md:text-left space-y-6">
+            
+            {/* Status Pill */}
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-950/60 border border-blue-800/40 text-blue-300 text-xs font-semibold tracking-wide uppercase shadow-sm">
+              <Rocket size={14} className="text-cyan-400 animate-bounce" />
+              <span>KIIT University • B.Tech Data Science & Engineering</span>
+            </div>
+
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
               Hi, I'm{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">
-                Shreyash
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500">
+                Shreyash Kumar Singh
               </span>
             </h1>
-            <h2 className="text-2xl md:text-3xl text-gray-600 dark:text-gray-300 mb-6">
-              Full-Stack Developer & CS Student
-            </h2>
-            <p className="text-lg text-gray-600 dark:text-gray-300 mb-8 leading-relaxed">
-              Passionate about creating innovative web solutions and building secure, 
-              scalable applications. Currently pursuing B.Tech in Computer Science 
-              with hands-on experience in modern web technologies.
+
+            <div className="h-12 flex items-center justify-center md:justify-start">
+              <h2
+                className={`text-xl sm:text-2xl font-medium text-cyan-300 transition-opacity duration-300 flex items-center gap-2 ${
+                  fade ? "opacity-100" : "opacity-0"
+                }`}
+              >
+                <Sparkles size={20} className="text-purple-400 shrink-0" />
+                <span>{roles[currentRoleIndex]}</span>
+              </h2>
+            </div>
+
+            <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+              Passionate about engineering data-driven platforms, machine learning pipelines, and backend microservices. Driven by a keen focus on **space technology** and **satellite navigation systems**.
             </p>
             
-            {/* Contact Info */}
-            <div className="flex flex-wrap justify-center md:justify-start gap-4 mb-8 text-sm text-gray-600 dark:text-gray-300">
+            {/* Quick Details */}
+            <div className="flex flex-wrap justify-center md:justify-start gap-6 text-sm text-slate-400 pt-2">
               <div className="flex items-center gap-2">
-                <MapPin size={16} className="text-blue-600 dark:text-blue-400" />
-                <span>Port Blair, A&N Islands</span>
+                <MapPin size={16} className="text-cyan-400" />
+                <span>Bhubaneswar & Port Blair, India</span>
               </div>
-              {/* <div className="flex items-center gap-2">
-                <Phone size={16} className="text-blue-600 dark:text-blue-400" />
-                <span>+91-</span>
-              </div> */}
               <div className="flex items-center gap-2">
-                <Mail size={16} className="text-blue-600 dark:text-blue-400" />
+                <Mail size={16} className="text-purple-400" />
                 <span>shreyashkrsingh@gmail.com</span>
               </div>
             </div>
 
             {/* CTA Buttons */}
-            <div className="flex flex-wrap justify-center md:justify-start gap-4">
+            <div className="flex flex-wrap justify-center md:justify-start gap-4 pt-4">
               <button
-                onClick={() => scrollToAbout()}
-                className="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-3 rounded-lg hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
+                onClick={scrollToAbout}
+                className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-medium px-7 py-3 rounded-xl shadow-lg shadow-blue-500/20 hover:shadow-blue-500/30 transition-all duration-300 hover:-translate-y-0.5"
               >
-                Learn More
+                Explore Portfolio
               </button>
+              <a
+                href="https://github.com/shreyashkumarsingh"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 bg-slate-900 border border-slate-800 text-slate-200 hover:border-slate-700 hover:bg-slate-850 px-6 py-3 rounded-xl font-medium transition-all duration-300"
+              >
+                <Github size={18} />
+                <span>GitHub</span>
+              </a>
               <a
                 href="https://www.linkedin.com/in/shreyashkrsingh/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="border-2 border-blue-600 dark:border-blue-400 text-blue-600 dark:text-blue-400 px-8 py-3 rounded-lg hover:bg-blue-600 hover:text-white transition-all duration-300"
+                className="flex items-center gap-2 bg-slate-900 border border-blue-900/50 text-blue-400 hover:bg-blue-950/40 px-6 py-3 rounded-xl font-medium transition-all duration-300"
               >
-                LinkedIn Profile
+                <Linkedin size={18} />
+                <span>LinkedIn</span>
               </a>
               <a
                 href="https://drive.google.com/file/d/1mkYngzcXclkXi9n9om0SKS0MTd97HUSL/view?usp=drive_link"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="border-2 border-green-600 dark:border-green-400 text-green-600 dark:text-green-400 px-8 py-3 rounded-lg hover:bg-green-600 hover:text-white transition-all duration-300 flex items-center gap-2"
+                className="flex items-center gap-2 bg-emerald-950/40 border border-emerald-800/50 text-emerald-300 hover:bg-emerald-900/40 px-6 py-3 rounded-xl font-medium transition-all duration-300"
               >
                 <FileText size={18} />
-                View Resume
+                <span>Resume</span>
               </a>
             </div>
           </div>
 
-          {/* Right Side - Image/Visual */}
-          <div className="flex justify-center animate-scale-in">
-            <div className="relative">
-              <div className="w-80 h-80 bg-gradient-to-br from-blue-400 to-purple-500 rounded-full opacity-20 absolute -inset-4 animate-pulse"></div>
-              <img
-                src="/profile-photo/0eddf17e-3ec0-4bd3-9789-d7da4a117284.jpg"
-                alt="Shreyash Kumar Singh"
-                className="w-72 h-72 rounded-full object-cover border-4 border-white shadow-2xl relative z-10"
-              />
+          {/* Right Side - Visual Badge Card */}
+          <div className="md:col-span-5 flex justify-center">
+            <div className="relative group">
+              <div className="w-72 h-72 sm:w-80 sm:h-80 bg-gradient-to-br from-cyan-500 via-blue-600 to-purple-600 rounded-3xl opacity-20 blur-2xl absolute -inset-2 group-hover:opacity-35 transition-opacity duration-500"></div>
+              
+              <div className="relative w-72 h-72 sm:w-80 sm:h-80 rounded-3xl p-1 bg-gradient-to-br from-cyan-500/40 via-blue-500/40 to-purple-500/40 shadow-2xl backdrop-blur-xl">
+                <img
+                  src="/profile-photo/0eddf17e-3ec0-4bd3-9789-d7da4a117284.jpg"
+                  alt="Shreyash Kumar Singh"
+                  className="w-full h-full rounded-[22px] object-cover"
+                />
+              </div>
             </div>
           </div>
         </div>
 
         {/* Scroll Indicator */}
-        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
-          <ChevronDown className="text-blue-600 dark:text-blue-400" size={32} />
+        <div className="flex justify-center mt-12">
+          <button
+            onClick={scrollToAbout}
+            aria-label="Scroll down"
+            className="p-2 rounded-full bg-slate-900/80 border border-slate-800 text-cyan-400 animate-bounce hover:text-cyan-300 transition-colors"
+          >
+            <ChevronDown size={24} />
+          </button>
         </div>
       </div>
     </section>

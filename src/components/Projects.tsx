@@ -1,129 +1,168 @@
-import { ExternalLink, Github, Code, Database, Smartphone } from "lucide-react";
+import { ExternalLink, Github, Bot, Zap, Briefcase, Database } from "lucide-react";
 
 const Projects = () => {
   const projects = [
     {
       title: "SupportDeskAI",
+      subtitle: "AI Support Ticket Classification & Governance System",
       year: "2025",
-      description: "Engineered a full-stack AI-driven support desk platform that classifies incoming tickets, provides confidence scoring, and supports audit logging and role-based workflows. Built using FastAPI, scikit-learn, and a React + TypeScript frontend, the system includes ML inference pipelines, fallback logic, explainability-ready outputs, and production-hardened deployment across separate backend and frontend services. Designed for real-world service desk operations with governance and performance optimization.",
-      technologies: ["FastAPI", "scikit-learn", "React", "TypeScript", "Python", "Machine Learning", "JWT", "Docker"],
-      icon: <Code className="text-green-600" size={24} />,
-      color: "green",
+      description: "Engineered a full-stack AI-driven support desk platform that classifies incoming service tickets, provides ML confidence scoring, and supports human-in-the-loop review workflows. Features audit logging, CSV batch ticket processing, and role-based access control.",
+      features: [
+        "Automated ML classification into Incidents, Requests, and Problems",
+        "Human-in-the-Loop review & feedback loop for continuous accuracy tuning",
+        "Role-Based Access Control (Admin, Agent, Viewer) with Supabase Auth",
+        "Bulk CSV batch ticket upload & real-time analytics dashboard"
+      ],
+      technologies: ["Python", "FastAPI", "React", "TypeScript", "Scikit-Learn", "Supabase", "Tailwind CSS"],
+      icon: <Bot className="text-cyan-400" size={24} />,
+      badgeColor: "border-cyan-500/40 text-cyan-300 bg-cyan-950/40",
       codeUrl: "https://github.com/shreyashkumarsingh/SupportDeskAI",
       demoUrl: "https://supportdeskai-f.onrender.com"
     },
     {
-      title: "NextHire AI",
+      title: "focusFlowAI",
+      subtitle: "AI Productivity & Burnout Prediction Platform",
       year: "2025",
-      description: "Developed a production-ready AI-powered resume screening platform that automates candidate parsing, skill extraction, and job-fit scoring. Built with a React frontend and Flask backend, the system integrates NLP-based resume analysis, JWT-secured authentication, recruiter dashboards, and analytics visualization. Deployed using Docker and Gunicorn on Render, with production-grade security, rate limiting, and modular architecture for scalable SaaS deployment.",
-      technologies: ["React", "Flask", "Docker", "NLP", "JWT", "Gunicorn", "Python", "JavaScript"],
-      icon: <Code className="text-orange-600" size={24} />,
-      color: "orange",
-      codeUrl: "https://github.com/shreyashkumarsingh/nextHire",
-      demoUrl: "https://nexthire-2dkf.onrender.com/"
-    },
-    {
-      title: "FocusFlowAI",
-      year: "2025",
-      description: "Built a microservices-based AI productivity platform combining task management, Pomodoro tracking, and machine learning-driven burnout prediction. Developed using React (TypeScript), Node.js, MongoDB, and a Python ML service, the system analyzes behavioral metrics to predict task duration and burnout risk while delivering personalized productivity insights. Containerized with Docker and deployed across cloud services with performance-optimized queries and secure JWT authentication.",
-      technologies: ["React", "TypeScript", "Node.js", "MongoDB", "Python", "Docker", "JWT", "Machine Learning"],
-      icon: <Code className="text-purple-600" size={24} />,
-      color: "purple",
+      description: "Built a microservices-based AI productivity ecosystem combining task management, Pomodoro focus tracking, and supervised machine learning for burnout risk analysis and task duration prediction based on user work intensity patterns.",
+      features: [
+        "Supervised ML model for burnout risk scoring & duration forecasting",
+        "Pomodoro timer integration with real-time productivity analytics",
+        "Microservices architecture: React UI, Node/Express API, Python ML service",
+        "Strategic MongoDB indexing reducing query latency by 80%"
+      ],
+      technologies: ["React", "TypeScript", "Node.js", "Express", "Python", "Flask", "MongoDB", "Docker"],
+      icon: <Zap className="text-purple-400" size={24} />,
+      badgeColor: "border-purple-500/40 text-purple-300 bg-purple-950/40",
       codeUrl: "https://github.com/shreyashkumarsingh/focusFlowAI",
       demoUrl: "https://focusflowai-f.onrender.com/"
     },
     {
-      title: "Convoy Management Application",
+      title: "nextHire",
+      subtitle: "AI Resume Screening & Candidate Matching Platform",
       year: "2025",
-      description: "Full-stack convoy tracking system for Port Blair administration using Node.js, Express.js, and TypeScript. Built with React and Tailwind CSS for a clean, responsive UI; aimed to enhance citizen security at inter-island checkposts.",
-      technologies: ["Node.js", "Express.js", "TypeScript", "React", "Tailwind CSS"],
-      icon: <Database className="text-blue-600" size={24} />,
-      color: "blue",
-      // codeUrl: "https://github.com/shreyashkumarsingh/convoy-management-app",
-      // demoUrl: "https://convoy-demo.example.com"
+      description: "Developed an AI-powered resume screening platform that automates candidate resume parsing (PDF/DOCX/TXT), skill extraction, and job requirement matching. Features interactive dashboards, Recharts analytics, and candidate ranking.",
+      features: [
+        "Drag & Drop resume parsing with automatic skill extraction",
+        "Scoring & matching engine against custom job requirement criteria",
+        "Interactive candidate table view with search, filter, and sorting",
+        "Visual analytics dashboards built with Recharts & Tailwind CSS"
+      ],
+      technologies: ["React", "Tailwind CSS", "Vite", "Flask", "PyPDF2", "python-docx", "Recharts"],
+      icon: <Briefcase className="text-emerald-400" size={24} />,
+      badgeColor: "border-emerald-500/40 text-emerald-300 bg-emerald-950/40",
+      codeUrl: "https://github.com/shreyashkumarsingh/nextHire",
+      demoUrl: "https://nexthire-2dkf.onrender.com/"
     },
-    // {
-    //   title: "HireScan-AI Resume Parser",
-    //   year: "2025",
-    //   description: "HireScan is an AI-powered resume screening tool that parses, scores, and matches candidates to job roles in seconds—built to streamline smart hiring for modern recruiters",
-    //   technologies: ["Python", "Flask", "HTML5", "CSS3", "JavaScript", "Bootstrap 5", "PyMuPDF", "spaCy"],
-    //   icon: <Code className="text-orange-600" size={24} />,
-    //   color: "orange",
-    //   codeUrl: "https://github.com/shreyashkumarsingh/HireScan-ResumeParserWebsite",
-    //   demoUrl: "https://garden-demo.example.com"
-    // }
+    {
+      title: "Convoy Management System",
+      subtitle: "Security & Vehicle Tracking Platform",
+      year: "2025",
+      description: "Full-stack convoy tracking system built for Port Blair administration using Node.js, Express.js, TypeScript, React, and Tailwind CSS to enhance security and transit monitoring across inter-island checkposts.",
+      features: [
+        "Real-time vehicle & convoy tracking dashboard",
+        "Inter-island checkpost verification workflows",
+        "Responsive, high-accessibility UI built with React & Tailwind"
+      ],
+      technologies: ["Node.js", "Express.js", "TypeScript", "React", "Tailwind CSS"],
+      icon: <Database className="text-blue-400" size={24} />,
+      badgeColor: "border-blue-500/40 text-blue-300 bg-blue-950/40",
+      codeUrl: "https://github.com/shreyashkumarsingh",
+    }
   ];
 
   return (
-    <section id="projects" className="py-20 px-6 bg-white dark:bg-gray-900">
+    <section id="projects" className="py-24 px-6 bg-slate-900 text-slate-100 relative">
       <div className="container mx-auto max-w-6xl">
         <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-gray-800 dark:text-gray-100 mb-4">Featured Projects</h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-purple-600 mx-auto"></div>
-          <p className="text-gray-600 dark:text-gray-300 mt-4 max-w-2xl mx-auto">
-            Here are some of my recent projects that demonstrate my skills in full-stack development and problem-solving.
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-4">
+            🚀 Featured Projects & Systems
+          </h2>
+          <div className="w-24 h-1.5 bg-gradient-to-r from-cyan-500 to-purple-500 mx-auto rounded-full"></div>
+          <p className="text-slate-400 mt-4 max-w-2xl mx-auto text-sm sm:text-base">
+            Real-world software applications engineered across AI classification, machine learning prediction, resume NLP, and backend microservices.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="grid lg:grid-cols-2 gap-8">
           {projects.map((project, index) => (
             <div
               key={index}
-              className="group bg-gradient-to-br from-white to-gray-50 dark:from-gray-800 dark:to-gray-800/50 rounded-lg shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border border-gray-100 dark:border-gray-700"
+              className="p-8 rounded-3xl bg-slate-950/80 border border-slate-800 hover:border-slate-700 shadow-2xl backdrop-blur-xl flex flex-col justify-between hover:-translate-y-1 transition-all duration-300 group"
             >
-              <div className="p-8">
+              <div>
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-3">
-                    {project.icon}
-                    <span className={`px-3 py-1 bg-${project.color}-100 dark:bg-${project.color}-900/30 text-${project.color}-600 dark:text-${project.color}-400 rounded-full text-sm font-medium`}>
+                    <div className="p-3 rounded-2xl bg-slate-900 border border-slate-800">
+                      {project.icon}
+                    </div>
+                    <span className={`px-3 py-1 rounded-full text-xs font-semibold border ${project.badgeColor}`}>
                       {project.year}
                     </span>
                   </div>
                 </div>
 
-                <h3 className="text-xl font-bold text-gray-800 dark:text-gray-100 mb-3 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                <h3 className="text-2xl font-bold text-white group-hover:text-cyan-400 transition-colors mb-1">
                   {project.title}
                 </h3>
                 
-                <p className="text-gray-600 dark:text-gray-300 leading-relaxed mb-6">
+                <p className="text-xs font-medium text-cyan-300/80 mb-4">
+                  {project.subtitle}
+                </p>
+
+                <p className="text-sm text-slate-300 leading-relaxed mb-6">
                   {project.description}
                 </p>
 
-                <div className="flex flex-wrap gap-2 mb-6">
+                {/* Features List */}
+                <div className="mb-6 space-y-2">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">Key Features</h4>
+                  <ul className="space-y-1.5">
+                    {project.features.map((feat, fIdx) => (
+                      <li key={fIdx} className="text-xs text-slate-300 flex items-start gap-2">
+                        <span className="text-cyan-400 font-bold">•</span>
+                        <span>{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Tech Pills */}
+                <div className="flex flex-wrap gap-2 mb-8">
                   {project.technologies.map((tech, i) => (
                     <span
                       key={i}
-                      className="px-3 py-1 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-md text-sm font-medium hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
+                      className="px-3 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 text-xs font-medium"
                     >
                       {tech}
                     </span>
                   ))}
                 </div>
+              </div>
 
-                <div className="flex gap-4">
-                  {project.codeUrl && (
-                    <a
-                      href={project.codeUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2 text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-medium transition-colors"
-                    >
-                      <Github size={18} />
-                      <span>View Code</span>
-                    </a>
-                  )}
-                  {project.demoUrl && (
-                    <a
-                      href={project.demoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2 text-purple-600 dark:text-purple-400 hover:text-purple-700 dark:hover:text-purple-300 font-medium transition-colors"
-                    >
-                      <ExternalLink size={18} />
-                      <span>View Website</span>
-                    </a>
-                  )}
-                </div>
+              {/* Action Buttons */}
+              <div className="flex gap-4 pt-4 border-t border-slate-850">
+                {project.codeUrl && (
+                  <a
+                    href={project.codeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 text-cyan-400 hover:text-cyan-300 font-semibold text-xs transition-colors"
+                  >
+                    <Github size={16} />
+                    <span>View Repository</span>
+                  </a>
+                )}
+                {project.demoUrl && (
+                  <a
+                    href={project.demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 text-purple-400 hover:text-purple-300 font-semibold text-xs transition-colors"
+                  >
+                    <ExternalLink size={16} />
+                    <span>Live Demo</span>
+                  </a>
+                )}
               </div>
             </div>
           ))}

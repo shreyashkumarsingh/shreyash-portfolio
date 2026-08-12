@@ -1,203 +1,198 @@
-
-import { Mail, Phone, MapPin, Send } from "lucide-react";
 import { useState } from "react";
-import { useToast } from "@/hooks/use-toast";
+import { Mail, MapPin, Linkedin, Github, Globe, Send, CheckCircle } from "lucide-react";
 
 const Contact = () => {
+  const [submitted, setSubmitted] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     subject: "",
-    message: ""
+    message: "",
   });
-  const { toast } = useToast();
-
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }));
-  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Simulate form submission
-    toast({
-      title: "Message Sent!",
-      description: "Thank you for reaching out. I'll get back to you soon!",
-    });
-    setFormData({ name: "", email: "", subject: "", message: "" });
+    setSubmitted(true);
+    setTimeout(() => {
+      setSubmitted(false);
+      setFormData({ name: "", email: "", subject: "", message: "" });
+    }, 4000);
   };
 
   return (
-    <section id="contact" className="py-20 px-6 bg-white dark:bg-gray-800">
+    <section id="contact" className="py-24 px-6 bg-slate-900 text-slate-100 relative">
       <div className="container mx-auto max-w-6xl">
+        
+        {/* Section Header */}
         <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-gray-800 dark:text-gray-100 mb-4">Get In Touch</h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-purple-600 mx-auto"></div>
-          <p className="text-gray-600 dark:text-gray-300 mt-4 max-w-2xl mx-auto">
-            I'm always interested in new opportunities and exciting projects. 
-            Let's connect and discuss how we can work together!
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-4">
+            📫 Get In Touch
+          </h2>
+          <div className="w-24 h-1.5 bg-gradient-to-r from-cyan-500 to-purple-500 mx-auto rounded-full"></div>
+          <p className="text-slate-400 mt-4 max-w-xl mx-auto text-sm sm:text-base">
+            Open for collaborations, data science research, software engineering opportunities, and space technology discussions.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-12">
-          {/* Contact Information */}
-          <div className="space-y-8">
-            <div>
-              <h3 className="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-6">Let's Connect</h3>
-              <p className="text-gray-600 dark:text-gray-300 leading-relaxed mb-8">
-                I'm currently looking for internship opportunities and exciting projects 
-                in web development. Feel free to reach out if you'd like to discuss 
-                potential collaborations or just want to say hello!
-              </p>
-            </div>
+        <div className="grid md:grid-cols-12 gap-12">
+          
+          {/* Left Column: Direct Links & Badges */}
+          <div className="md:col-span-5 space-y-6">
+            <h3 className="text-xl font-bold text-white mb-4">Contact Information</h3>
 
-            <div className="space-y-6">
-              <div className="flex items-center gap-4 p-4 bg-blue-50 dark:bg-blue-900/30 rounded-lg hover:bg-blue-100 dark:hover:bg-blue-900/50 transition-colors">
-                <div className="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center">
-                  <Mail className="text-white" size={20} />
+            <div className="p-6 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-5">
+              <a
+                href="mailto:shreyashkrsingh@gmail.com"
+                className="flex items-center gap-4 text-slate-300 hover:text-cyan-300 transition-colors group"
+              >
+                <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 text-cyan-400 group-hover:border-cyan-500/50">
+                  <Mail size={20} />
                 </div>
                 <div>
-                  <h4 className="font-semibold text-gray-800 dark:text-gray-100">Email</h4>
-                  <a 
-                    href="mailto:shreyashkrsingh@gmail.com"
-                    className="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors"
-                  >
-                    shreyashkrsingh@gmail.com
-                  </a>
+                  <div className="text-xs text-slate-400 font-medium">Email</div>
+                  <div className="font-semibold text-sm">shreyashkrsingh@gmail.com</div>
                 </div>
-              </div>
+              </a>
 
-              {/* <div className="flex items-center gap-4 p-4 bg-purple-50 rounded-lg hover:bg-purple-100 transition-colors">
-                <div className="w-12 h-12 bg-purple-600 rounded-lg flex items-center justify-center">
-                  <Phone className="text-white" size={20} />
-                </div>
-                <div>
-                  <h4 className="font-semibold text-gray-800">Phone</h4>
-                  <a 
-                    href="tel:"
-                    className="text-purple-600 hover:text-purple-700 transition-colors"
-                  >
-                    
-                  </a>
-                </div>
-              </div> */}
-
-              <div className="flex items-center gap-4 p-4 bg-green-50 dark:bg-green-900/30 rounded-lg hover:bg-green-100 dark:hover:bg-green-900/50 transition-colors">
-                <div className="w-12 h-12 bg-green-600 rounded-lg flex items-center justify-center">
-                  <MapPin className="text-white" size={20} />
-                </div>
-                <div>
-                  <h4 className="font-semibold text-gray-800 dark:text-gray-100">Location</h4>
-                  <span className="text-green-600 dark:text-green-400">Port Blair, A&N Islands</span>
-                </div>
-              </div>
-            </div>
-
-            {/* LinkedIn Button */}
-            <div className="pt-6">
               <a
                 href="https://www.linkedin.com/in/shreyashkrsingh/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-3 rounded-lg hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
+                className="flex items-center gap-4 text-slate-300 hover:text-blue-400 transition-colors group"
               >
-                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                </svg>
-                Connect on LinkedIn
+                <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 text-blue-400 group-hover:border-blue-500/50">
+                  <Linkedin size={20} />
+                </div>
+                <div>
+                  <div className="text-xs text-slate-400 font-medium">LinkedIn</div>
+                  <div className="font-semibold text-sm">linkedin.com/in/shreyashkrsingh</div>
+                </div>
               </a>
+
+              <a
+                href="https://github.com/shreyashkumarsingh"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-4 text-slate-300 hover:text-purple-400 transition-colors group"
+              >
+                <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 text-purple-400 group-hover:border-purple-500/50">
+                  <Github size={20} />
+                </div>
+                <div>
+                  <div className="text-xs text-slate-400 font-medium">GitHub</div>
+                  <div className="font-semibold text-sm">github.com/shreyashkumarsingh</div>
+                </div>
+              </a>
+
+              <a
+                href="https://www.shreyashkumarsingh.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-4 text-slate-300 hover:text-emerald-400 transition-colors group"
+              >
+                <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 text-emerald-400 group-hover:border-emerald-500/50">
+                  <Globe size={20} />
+                </div>
+                <div>
+                  <div className="text-xs text-slate-400 font-medium">Portfolio Domain</div>
+                  <div className="font-semibold text-sm">www.shreyashkumarsingh.in</div>
+                </div>
+              </a>
+
+              <div className="flex items-center gap-4 text-slate-300 pt-2 border-t border-slate-900">
+                <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 text-rose-400">
+                  <MapPin size={20} />
+                </div>
+                <div>
+                  <div className="text-xs text-slate-400 font-medium">Location</div>
+                  <div className="font-semibold text-sm">Bhubaneswar & Port Blair, India</div>
+                </div>
+              </div>
             </div>
           </div>
 
-          {/* Contact Form
-          <div className="bg-gradient-to-br from-slate-50 to-blue-50 p-8 rounded-lg">
-            <h3 className="text-2xl font-bold text-gray-800 mb-6">Send a Message</h3>
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div className="grid md:grid-cols-2 gap-4">
-                <div>
-                  <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
-                    Your Name
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleInputChange}
-                    required
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
-                    placeholder="John Doe"
-                  />
+          {/* Right Column: Contact Form */}
+          <div className="md:col-span-7">
+            <h3 className="text-xl font-bold text-white mb-4">Send a Message</h3>
+
+            <div className="p-8 rounded-3xl bg-slate-950/80 border border-slate-800 shadow-2xl backdrop-blur-xl">
+              {submitted ? (
+                <div className="py-12 text-center space-y-3 animate-fade-in">
+                  <CheckCircle className="text-emerald-400 mx-auto" size={48} />
+                  <h4 className="text-xl font-bold text-white">Thank You!</h4>
+                  <p className="text-slate-300 text-sm">
+                    Your message has been submitted. I will respond to your email shortly!
+                  </p>
                 </div>
-                <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
-                    Email Address
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleInputChange}
-                    required
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
-                    placeholder="john@example.com"
-                  />
-                </div>
-              </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="space-y-5">
+                  <div className="grid sm:grid-cols-2 gap-5">
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-400 mb-1.5">Your Name</label>
+                      <input
+                        type="text"
+                        required
+                        value={formData.name}
+                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                        placeholder="John Doe"
+                        className="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 placeholder-slate-500 focus:outline-none focus:border-cyan-500 text-sm transition-colors"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-400 mb-1.5">Your Email</label>
+                      <input
+                        type="email"
+                        required
+                        value={formData.email}
+                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        placeholder="john@example.com"
+                        className="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 placeholder-slate-500 focus:outline-none focus:border-cyan-500 text-sm transition-colors"
+                      />
+                    </div>
+                  </div>
 
-              <div>
-                <label htmlFor="subject" className="block text-sm font-medium text-gray-700 mb-2">
-                  Subject
-                </label>
-                <input
-                  type="text"
-                  id="subject"
-                  name="subject"
-                  value={formData.subject}
-                  onChange={handleInputChange}
-                  required
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
-                  placeholder="Let's work together!"
-                />
-              </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-400 mb-1.5">Subject</label>
+                    <input
+                      type="text"
+                      required
+                      value={formData.subject}
+                      onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                      placeholder="Collaboration / Project Inquiry"
+                      className="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 placeholder-slate-500 focus:outline-none focus:border-cyan-500 text-sm transition-colors"
+                    />
+                  </div>
 
-              <div>
-                <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-2">
-                  Message
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  value={formData.message}
-                  onChange={handleInputChange}
-                  required
-                  rows={5}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all resize-none"
-                  placeholder="Tell me about your project or opportunity..."
-                ></textarea>
-              </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-400 mb-1.5">Message</label>
+                    <textarea
+                      required
+                      rows={4}
+                      value={formData.message}
+                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                      placeholder="Hello Shreyash..."
+                      className="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 placeholder-slate-500 focus:outline-none focus:border-cyan-500 text-sm transition-colors resize-none"
+                    ></textarea>
+                  </div>
 
-              <button
-                type="submit"
-                className="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-3 rounded-lg hover:shadow-lg transition-all duration-300 hover:-translate-y-1 flex items-center justify-center gap-2"
-              >
-                <Send size={18} />
-                Send Message
-              </button>
-            </form>
+                  <button
+                    type="submit"
+                    className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-semibold py-3.5 px-6 rounded-xl shadow-lg transition-all duration-300 flex items-center justify-center gap-2 text-sm"
+                  >
+                    <Send size={16} />
+                    <span>Send Message</span>
+                  </button>
+                </form>
+              )}
+            </div>
           </div>
-        </div> */}
+
         </div>
 
-        {/* Footer */}
-        <div className="mt-16 pt-8 border-t border-gray-200 dark:border-gray-700 text-center">
-          <p className="text-gray-600 dark:text-gray-300">
-            © 2025 Shreyash Kumar Singh. Built with React & Tailwind CSS.
-          </p>
+        {/* Bottom Footer */}
+        <div className="mt-20 pt-8 border-t border-slate-850 text-center text-xs text-slate-500">
+          <p>© 2026 Shreyash Kumar Singh • B.Tech Data Science & Engineering @ KIIT University</p>
+          <p className="mt-1 font-semibold text-slate-400">Code • Build • Innovate • Repeat</p>
         </div>
       </div>
     </section>

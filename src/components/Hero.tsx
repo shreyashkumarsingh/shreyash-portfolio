@@ -120,16 +120,16 @@ const Hero = () => {
             </div>
           </div>
 
-          {/* Right Side - Visual Badge Card */}
+          {/* Right Side - Visual Circular Profile Image */}
           <div className="md:col-span-5 flex justify-center">
             <div className="relative group">
-              <div className="w-72 h-72 sm:w-80 sm:h-80 bg-gradient-to-br from-cyan-500 via-blue-600 to-purple-600 rounded-3xl opacity-20 blur-2xl absolute -inset-2 group-hover:opacity-35 transition-opacity duration-500"></div>
+              <div className="w-72 h-72 sm:w-80 sm:h-80 bg-gradient-to-br from-cyan-500 via-blue-600 to-purple-600 rounded-full opacity-25 blur-2xl absolute -inset-3 group-hover:opacity-40 transition-opacity duration-500"></div>
               
-              <div className="relative w-72 h-72 sm:w-80 sm:h-80 rounded-3xl p-1 bg-gradient-to-br from-cyan-500/40 via-blue-500/40 to-purple-500/40 shadow-2xl backdrop-blur-xl">
+              <div className="relative w-72 h-72 sm:w-80 sm:h-80 rounded-full p-1.5 bg-gradient-to-br from-cyan-400 via-blue-500 to-purple-600 shadow-2xl backdrop-blur-xl">
                 <img
                   src="/profile-photo/0eddf17e-3ec0-4bd3-9789-d7da4a117284.jpg"
                   alt="Shreyash Kumar Singh"
-                  className="w-full h-full rounded-[22px] object-cover"
+                  className="w-full h-full rounded-full object-cover object-center border-2 border-slate-900 shadow-inner"
                 />
               </div>
             </div>

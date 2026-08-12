@@ -45,7 +45,7 @@ const Hero = () => {
             {/* Status Pill */}
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-950/60 border border-blue-800/40 text-blue-300 text-xs font-semibold tracking-wide uppercase shadow-sm">
               <Rocket size={14} className="text-cyan-400 animate-bounce" />
-              <span>KIIT University • B.Tech Data Science & Engineering</span>
+              <span>KIIT University • B.Tech Computer Science & Engineering</span>
             </div>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
@@ -109,7 +109,7 @@ const Hero = () => {
                 <span>LinkedIn</span>
               </a>
               <a
-                href="https://drive.google.com/file/d/1mkYngzcXclkXi9n9om0SKS0MTd97HUSL/view?usp=drive_link"
+                href="https://drive.google.com/file/d/1CBYmWBqj740E89fqejePGNmq9gPWIoeD/view?usp=sharing"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 bg-emerald-950/40 border border-emerald-800/50 text-emerald-300 hover:bg-emerald-900/40 px-6 py-3 rounded-xl font-medium transition-all duration-300"

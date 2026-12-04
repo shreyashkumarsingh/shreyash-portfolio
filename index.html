@@ -1,24 +1,63 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Shreyash Kumar Singh - Full-Stack Developer</title>
-    <meta name="description" content="Shreyash Kumar Singh - Full-Stack Developer Portfolio. Specializing in React, Node.js, Python, and AI-powered solutions." />
-    <meta name="author" content="Shreyash Kumar Singh" />
-
-    <meta property="og:title" content="Shreyash Kumar Singh - Full-Stack Developer" />
-    <meta property="og:description" content="Explore my portfolio showcasing full-stack development projects, AI solutions, and web applications." />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
-
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@lovable_dev" />
-    <meta name="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
-  </head>
-
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Shreyash Kumar Singh | Full Stack Engineer</title>
+  <meta name="description" content="Shreyash Kumar Singh: full stack engineer with applied AI/ML. Explore projects and internships at ISRO and NIC, and play the daily signal storm.">
+  <meta name="theme-color" content="#05031a">
+  <link rel="canonical" href="https://www.shreyashkumarsingh.in/">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Shreyash Kumar Singh | Full Stack Engineer">
+  <meta property="og:description" content="A portfolio made of living particles. Choose what you want to see.">
+  <meta property="og:url" content="https://www.shreyashkumarsingh.in/">
+  <meta property="og:image" content="https://www.shreyashkumarsingh.in/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+  <noscript>
+    <div style="padding:24px;color:#fff;background:#05031a;font-family:sans-serif">
+      <h1>Shreyash Kumar Singh</h1>
+      <p>Full stack engineer with applied AI/ML. This site needs JavaScript.</p>
+      <p><a style="color:#fff" href="./Shreyash_Kumar_Singh_Resume.pdf">Résumé (PDF)</a> ·
+      <a style="color:#fff" href="https://github.com/shreyashkumarsingh">GitHub</a> ·
+      <a style="color:#fff" href="https://www.linkedin.com/in/shreyashkrsingh/">LinkedIn</a></p>
+    </div>
+  </noscript>
+  <div id="neb" aria-hidden="true"></div>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <header>
+    <button id="brand" type="button"></button>
+    <button class="btn" id="cvbtn" type="button">Résumé</button>
+  </header>
+  <main id="stories"></main>
+  <div id="menu">
+    <h1 class="sr" id="srname"></h1>
+    <p id="q" aria-live="polite"></p>
+    <div id="choices"></div>
+    <div class="links">
+      <button class="btn solid" id="play" type="button">Play today’s storm</button>
+      <button class="btn" id="up" type="button" hidden>Back</button>
+    </div>
+  </div>
+  <nav id="bar" aria-label="Story navigation" hidden>
+    <button class="btn" id="all" type="button">All options</button>
+    <button class="btn" id="next" type="button"></button>
+  </nav>
+  <div id="skybox"><svg class="sky" viewBox="0 0 200 90" aria-hidden="true"></svg><span class="skytxt"></span></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div id="hud" hidden>
+    <div id="hudline"></div>
+    <p>Catch the gold signals. Dodge the red ones. Move your mouse or drag your finger.</p>
+    <button class="btn" id="stop" type="button">End storm</button>
+  </div>
+  <div id="result" role="dialog" aria-label="Storm result" hidden>
+    <p>Storm cleared</p><strong id="score">0</strong><p id="rline"></p>
+    <svg class="sky" viewBox="0 0 200 90" aria-hidden="true"></svg><p class="skytxt"></p>
+    <div class="links"><button class="btn solid" id="again" type="button">Play again</button><button class="btn" id="done" type="button">Back to my work</button></div>
+  </div>
+  <dialog id="cv" aria-label="Résumé"></dialog>
+  <script type="module" src="./src/main.js"></script>
+</body>
 </html>
